@@ -15,12 +15,12 @@ export const siteConfig = {
   appStoreUrl: "https://apps.apple.com/us/app/instructor4you/id6795392988",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.solhut.instructor4u&pcampaignid=web_share&pli=1",
-    socials: [
-      { name: "Twitter", url: "https://x.com/instructor4you" },
-      { name: "Facebook", url: "https://www.facebook.com/instructorforyou" },
-      { name: "Instagram", url: "https://www.instagram.com/instructor4you/" },
-      { name: "Youtube", url: "https://www.youtube.com/@Instructor4You" },
-    ],
+  socials: [
+    { name: "Twitter", url: "https://x.com/instructor4you" },
+    { name: "Facebook", url: "https://www.facebook.com/instructorforyou" },
+    { name: "Instagram", url: "https://www.instagram.com/instructor4you/" },
+    { name: "Youtube", url: "https://www.youtube.com/@Instructor4You" },
+  ],
 };
 
 export const heroData = {
@@ -35,17 +35,17 @@ export const heroData = {
 export const demoData = {
   heading: "Demo",
   description: "How to use this mobile app",
-  mainYoutubeId: "RT9MqHFLvqk",
+  mainYoutubeId: "_utFc7F0zdU",
 };
 
 export const tutorialVideos: TutorialVideo[] = [
   {
     id: 1,
     category: "Instructor",
-    title: "Instructor Profile & Settings Management",
+    title: "How to Manage Your Driving Instructor Profile on the Instructor4You App",
     description:
       "Manage personal details, vehicle info, documents, lesson pricing, bank details, and earnings history.",
-    youtubeId: "RT9MqHFLvqk",
+    youtubeId: "NhTQHwl76FI",
   },
   {
     id: 2,
@@ -82,10 +82,10 @@ export const tutorialVideos: TutorialVideo[] = [
   {
     id: 6,
     category: "Learner",
-    title: "Learner Profile & Account Settings",
+    title: "How to Update Your Learner Profile on the Instructor4You App",
     description:
       "Update your profile photo, payment methods, driving licence, and view past bookings and progress cards.",
-    youtubeId: "EYEXGUoa3Do",
+    youtubeId: "6KYOJS7VkT4",
   },
   {
     id: 7,
@@ -98,10 +98,10 @@ export const tutorialVideos: TutorialVideo[] = [
   {
     id: 8,
     category: "Learner",
-    title: "Booking & Paying for a Driving Lesson",
+    title: "How to Book a Driving Lesson as a Learner on the Instructor4You App",
     description:
       "Select lesson type, gearbox, and duration, pay securely by card, and track your instructor arriving.",
-    youtubeId: "Vmkxb3_-O8U",
+    youtubeId: "_utFc7F0zdU",
   },
 ];
 
