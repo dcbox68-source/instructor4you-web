@@ -55,6 +55,12 @@ export default function HomePage() {
               >
                 Terms &amp; Conditions
               </Link>
+              <Link
+  href="/delete-account"
+  className="hover:text-[#1E2538] transition-colors"
+>
+  Delete Account
+</Link>
             </nav>
           </div>
 
@@ -486,10 +492,9 @@ export default function HomePage() {
             <a href={`mailto:${siteConfig.email}`} className="hover:text-white">
               {siteConfig.email}
             </a>
-            {/* <span className="hidden sm:inline text-white/30">|</span>
-            <a href={`tel:${siteConfig.phone}`} className="hover:text-white">
-              {siteConfig.phone}
-            </a> */}
+            <Link href="/delete-account" className="hover:text-white">
+  Delete Account
+</Link>
           </div>
         </div>
 
