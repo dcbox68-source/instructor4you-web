@@ -1,98 +1,110 @@
-import { tutorialVideos } from "@/data/siteData";
+"use client";
 
-function getVideoConfig(raw: string): {
-  type: "youtube" | "mp4" | "placeholder";
-  src: string;
-} {
-  const value = raw.trim();
+import React from "react";
+import {  tutorialVideos, TutorialVideo } from "@/data/siteData";
 
-  if (!value || value.startsWith("VIDEO_ID_") || value === "MAIN_DEMO_VIDEO_ID") {
-    return { type: "placeholder", src: "" };
-  }
-
-  if (value.endsWith(".mp4") || value.startsWith("/videos/")) {
-    return { type: "mp4", src: value };
-  }
-
-  const patterns = [
-    /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
-    /[?&]v=([a-zA-Z0-9_-]{11})/,
-    /youtu\.be\/([a-zA-Z0-9_-]{11})/,
-    /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
-  ];
-
-  for (const pattern of patterns) {
-    const match = value.match(pattern);
-    if (match?.[1]) {
-      return {
-        type: "youtube",
-        src: `https://www.youtube.com/embed/${match[1]}?rel=0`,
-      };
-    }
-  }
-
-  return {
-    type: "youtube",
-    src: `https://www.youtube.com/embed/${value}?rel=0`,
-  };
+interface VideoTutorialsSectionProps {
+  videos?: TutorialVideo[];
 }
 
-export default function VideoTutorialsSection() {
+function VideoGrid({
+  items,
+  accentColor,
+}: {
+  items: TutorialVideo[];
+  accentColor: "emerald" | "blue";
+}) {
+  const badgeClasses =
+    accentColor === "emerald"
+      ? "bg-emerald-500 text-white"
+      : "bg-blue-600 text-white";
+
   return (
-    <div id="tutorials" className="mt-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 text-left">
-        {tutorialVideos.map((video) => {
-          const media = getVideoConfig(video.youtubeId);
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {items.map((video, index) => (
+        <div key={video.id} className="flex flex-col items-center text-center">
+          <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 shadow-md">
+            <span
+              className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow ${badgeClasses}`}
+            >
+              Step {index + 1}
+            </span>
+            <iframe
+              className="w-full h-full"
+              src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0`}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
 
-          return (
-            <div key={video.id} className="flex flex-col">
-              <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 shadow-sm">
-                {media.type === "youtube" && (
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={media.src}
-                    title={video.title}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                )}
-
-                {media.type === "mp4" && (
-                  <video
-                    className="absolute inset-0 w-full h-full object-cover"
-                    controls
-                    playsInline
-                    preload="metadata"
-                  >
-                    <source src={media.src} type="video/mp4" />
-                  </video>
-                )}
-
-                {media.type === "placeholder" && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white/80 text-xs">
-                    <span className="font-semibold mb-1">
-                      Video {video.id}
-                    </span>
-                    <span>
-                      siteData.ts mein YouTube URL / ID add karein
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="pt-3.5 text-center">
-                <h3 className="text-sm font-bold text-[#1E2538] leading-snug">
-                  {video.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-[#6B7280] leading-relaxed">
-                  {video.description}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+          <h4 className="mt-4 text-base font-bold text-slate-900 leading-snug">
+            {video.title}
+          </h4>
+          <p className="mt-2 text-sm text-slate-500 leading-relaxed">
+            {video.description}
+          </p>
+        </div>
+      ))}
     </div>
+  );
+}
+
+export default function VideoTutorialsSection({
+  videos = tutorialVideos,
+}: VideoTutorialsSectionProps) {
+  const learnerVideos = videos.filter((v) => v.category === "Learner");
+  const instructorVideos = videos.filter((v) => v.category === "Instructor");
+
+  return (
+    <section id="demo" className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Section Heading */}
+        <div className="text-center mb-14">
+          <h2 className="text-3xl font-bold text-slate-900">
+            {/* {demoData.heading} */}
+          </h2>
+          {/* <p className="mt-2 text-slate-500">{demoData.description}</p> */}
+        </div>
+
+        {/* 1. Learner Section (Top) */}
+        <div className="mb-16">
+          <div className="flex flex-col items-center text-center mb-8">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-700 mb-2">
+              Learner Guide
+            </span>
+            <h3 className="text-2xl font-bold text-slate-900">
+              For Learner Drivers
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Step-by-step tutorials from registration to booking your driving lessons
+            </p>
+          </div>
+
+          <VideoGrid items={learnerVideos} accentColor="emerald" />
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-slate-200 my-12" />
+
+        {/* 2. Instructor Section (Bottom) */}
+        <div>
+          <div className="flex flex-col items-center text-center mb-8">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-100 text-blue-700 mb-2">
+              Instructor Guide
+            </span>
+            <h3 className="text-2xl font-bold text-slate-900">
+              For Driving Instructors (ADI / PDI)
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Complete walkthrough from verification and profile setup to conducting lessons
+            </p>
+          </div>
+
+          <VideoGrid items={instructorVideos} accentColor="blue" />
+        </div>
+      </div>
+    </section>
   );
 }

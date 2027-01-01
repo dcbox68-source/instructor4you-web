@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+
 import {
   Menu,
   X,
@@ -96,7 +97,7 @@ export default function HomePage() {
 
       {/* 2. HERO BANNER IMAGE WITH REAL CLICKABLE STORE BUTTONS */}
       <section className="relative bg-black pb-8 sm:pb-0">
-      <div className="relative w-full">
+        <div className="relative w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/hero-banner.png"
@@ -204,10 +205,10 @@ export default function HomePage() {
         <section id="demo" className="py-16 md:py-20 bg-white text-center">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E2538]">
-              Demo
+               How to use this mobile app
             </h2>
             <p className="mt-3 text-sm text-[#6B7280]">
-              How to use this mobile app
+             
             </p>
           </div>
 
@@ -217,61 +218,141 @@ export default function HomePage() {
         {/* 4. BENEFITS SECTION (Blue Card Hover Effect) */}
         <section id="benefits" className="py-14 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-center">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
               {/* Column 1: Driving Instructors */}
-              <div className="group rounded-3xl px-7 py-12 transition-all duration-300 hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
-                <div className="flex justify-center mb-5">
-                  <Smartphone className="w-12 h-12 text-[#2D7CF6] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+              <div className="group flex flex-col rounded-3xl border border-gray-100 px-7 py-10 transition-all duration-300 hover:border-transparent hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
+                <div className="text-center mb-5">
+                  <div className="flex justify-center mb-4">
+                    <Smartphone className="w-12 h-12 text-[#2D7CF6] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.instructors.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold text-[#2D7CF6] group-hover:text-white/95 transition-colors duration-300">
+                    {benefitsData.instructors.subtitle}
+                  </p>
+                  <p className="mt-3 text-xs text-[#6B7280] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                    {benefitsData.instructors.intro}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white mb-3 transition-colors duration-300">
-                  {benefitsData.instructors.title}
-                </h3>
-                <p className="text-xs text-[#6B7280] group-hover:text-white/90 mb-3 transition-colors duration-300">
-                  With{" "}
-                  <strong className="text-[#1E2538] group-hover:text-white transition-colors duration-300">
-                    &ldquo;Instructor4you&rdquo;
-                  </strong>{" "}
-                  Mobile Application ADIs and PDIs will get:
-                </p>
-                <ul className="space-y-1.5 text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed transition-colors duration-300">
+
+                <ul className="space-y-2 text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed flex-1 transition-colors duration-300">
                   {benefitsData.instructors.points.map((item, idx) => (
-                    <li key={idx}>&bull; {item}</li>
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="font-bold text-[#2D7CF6] group-hover:text-white transition-colors duration-300">
+                        &bull;
+                      </span>
+                      <span>
+                        <strong className="font-semibold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                          {item.label}
+                        </strong>{" "}
+                        &ndash; {item.text}
+                      </span>
+                    </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-xs text-[#6B7280] group-hover:text-white/90 transition-colors duration-300">
-                  A Perfect Solution for ADIs and PDIs
-                </p>
+
+                <div className="mt-6 pt-4 border-t border-gray-100 group-hover:border-white/20 text-center transition-colors duration-300">
+                  <h4 className="text-xs font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.instructors.closingTitle}
+                  </h4>
+                  <p className="mt-1 text-[11px] italic text-[#6B7280] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                    {benefitsData.instructors.closingTagline}
+                  </p>
+                </div>
               </div>
 
               {/* Column 2: Learner Drivers */}
-              <div className="group rounded-3xl px-7 py-12 transition-all duration-300 hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
-                <div className="flex justify-center mb-5">
-                  <Globe className="w-12 h-12 text-[#2D7CF6] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+              <div className="group flex flex-col rounded-3xl border border-gray-100 px-7 py-10 transition-all duration-300 hover:border-transparent hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
+                <div className="text-center mb-5">
+                  <div className="flex justify-center mb-4">
+                    <Globe className="w-12 h-12 text-[#2D7CF6] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.learners.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold text-[#2D7CF6] group-hover:text-white/95 transition-colors duration-300">
+                    {benefitsData.learners.subtitle}
+                  </p>
+                  <p className="mt-3 text-xs text-[#6B7280] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                    {benefitsData.learners.intro}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white mb-3 transition-colors duration-300">
-                  {benefitsData.learners.title}
-                </h3>
-                <p className="text-xs text-[#6B7280] group-hover:text-white/90 mb-3 transition-colors duration-300">
-                  Quickest, easiest and safest way to find driving instructors in your area whenever you want them.
-                </p>
-                <ul className="space-y-1.5 text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed transition-colors duration-300">
+
+                <ul className="space-y-2 text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed flex-1 transition-colors duration-300">
                   {benefitsData.learners.points.map((item, idx) => (
-                    <li key={idx}>&bull; {item}</li>
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="font-bold text-[#2D7CF6] group-hover:text-white transition-colors duration-300">
+                        &bull;
+                      </span>
+                      <span>
+                        <strong className="font-semibold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                          {item.label}
+                        </strong>{" "}
+                        &ndash; {item.text}
+                      </span>
+                    </li>
                   ))}
                 </ul>
+
+                <div className="mt-6 pt-4 border-t border-gray-100 group-hover:border-white/20 text-center transition-colors duration-300">
+                  <h4 className="text-xs font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.learners.closingTitle}
+                  </h4>
+                  <p className="mt-1 text-[11px] italic text-[#6B7280] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                    {benefitsData.learners.closingTagline}
+                  </p>
+                </div>
               </div>
 
-              {/* Column 3: Benefits of Business */}
-              <div className="group rounded-3xl px-7 py-12 transition-all duration-300 hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
-                <div className="flex justify-center mb-5">
-                  <Settings className="w-12 h-12 text-[#10C48B] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+              {/* Column 3: Driving Industry */}
+              <div className="group flex flex-col rounded-3xl border border-gray-100 px-7 py-10 transition-all duration-300 hover:border-transparent hover:bg-gradient-to-b hover:from-[#2B85FF] hover:to-[#1E6CEB] hover:shadow-[0_25px_50px_-12px_rgba(37,117,252,0.35)]">
+                <div className="text-center mb-5">
+                  <div className="flex justify-center mb-4">
+                    <Settings className="w-12 h-12 text-[#10C48B] group-hover:text-white stroke-[1.25] transition-colors duration-300" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.industry.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold text-[#10C48B] group-hover:text-white/95 transition-colors duration-300">
+                    {benefitsData.industry.subtitle}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-[#1E2538] group-hover:text-white mb-3 transition-colors duration-300">
-                  {benefitsData.industry.title}
-                </h3>
-                <p className="text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed max-w-xs mx-auto transition-colors duration-300">
-                  {benefitsData.industry.description}
-                </p>
+
+                <div className="space-y-2.5 text-xs text-[#6B7280] group-hover:text-white/90 leading-relaxed mb-4 transition-colors duration-300">
+                  {benefitsData.industry.paragraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+
+                <h4 className="text-xs font-bold text-[#1E2538] group-hover:text-white mb-2.5 transition-colors duration-300">
+                  {benefitsData.industry.pointsHeading}
+                </h4>
+
+                <ul className="space-y-2 text-xs text-[#6B7280] group-hover:text-white/95 leading-relaxed flex-1 transition-colors duration-300">
+                  {benefitsData.industry.points.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="font-bold text-[#10C48B] group-hover:text-white transition-colors duration-300">
+                        &bull;
+                      </span>
+                      <span>
+                        <strong className="font-semibold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                          {item.label}
+                        </strong>{" "}
+                        &ndash; {item.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 pt-4 border-t border-gray-100 group-hover:border-white/20 text-center transition-colors duration-300">
+                  <h4 className="text-xs font-bold text-[#1E2538] group-hover:text-white transition-colors duration-300">
+                    {benefitsData.industry.closingTitle}
+                  </h4>
+                  <p className="mt-1 text-[11px] italic text-[#6B7280] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                    {benefitsData.industry.closingTagline}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -306,7 +387,7 @@ export default function HomePage() {
         </section>
 
         {/* 6. TESTIMONIALS SECTION (White Elevated Shadow Hover Effect) */}
-        <section className="py-16 md:py-24 bg-white text-center">
+        {/* <section className="py-16 md:py-24 bg-white text-center">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E2538]">
               Testimonials
@@ -343,7 +424,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
 
       {/* 7. UNIFIED BLUE FOOTER & DOWNLOAD SECTION */}
